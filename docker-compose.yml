@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: ownsphere_pg
+    restart: always
+    environment:
+      POSTGRES_USER: dine
+      POSTGRES_PASSWORD: Gate@dinesh2026
+      POSTGRES_DB: ownsphere_server_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  minio:
+    image: minio/minio
+    container_name: ownsphere_minio
+    command: server /data --console-address ":9001"
+    restart: always
+    environment:
+      MINIO_ROOT_USER: dine
+      MINIO_ROOT_PASSWORD: Gate@dinesh2026
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - miniodata:/data
+
+volumes:
+  pgdata:
+  miniodata:
